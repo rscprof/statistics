@@ -1,0 +1,52 @@
+name: Build LaTeX document
+on: [push]
+jobs:
+  build_latex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Git repository
+        uses: actions/checkout@v2
+      - name: Compile LaTeX document
+        uses: dante-ev/latex-action@latest
+        with:
+          root_file: task_introduction.tex
+          compiler: xelatex
+      - name: Compile LaTeX document #2
+        uses: dante-ev/latex-action@latest
+        with:
+          root_file: task_introduction.tex
+          compiler: xelatex
+      - name: Compile LaTeX document #3
+        uses: dante-ev/latex-action@latest
+        with:
+          root_file: task_introduction.tex
+          compiler: xelatex
+
+
+      - name: Compile LaTeX document
+        uses: dante-ev/latex-action@latest
+        with:
+          root_file: task_monte_carlo.tex
+          compiler: xelatex
+      - name: Compile LaTeX document #2
+        uses: dante-ev/latex-action@latest
+        with:
+          root_file: task_monte_carlo.tex
+          compiler: xelatex
+      - name: Compile LaTeX document #3
+        uses: dante-ev/latex-action@latest
+        with:
+          root_file: task_monte_carlo.tex
+          compiler: xelatex
+
+
+      - name: create directory
+        shell: bash
+        run: mkdir dist &&  cp task_monte_carlo.pdf dist && cp task_introduction.pdf dist
+      - name: Publish generated content to GitHub Pages
+        uses: tsunematsu21/actions-publish-gh-pages@v1.0.2
+        with:
+          dir: dist
+          branch: pages
+          token: ${{ secrets.ACCESS_TOKEN }}
+          

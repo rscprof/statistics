@@ -1,0 +1,200 @@
+% !TEX program = xelatex
+\documentclass{article}
+% ---------- Encoding & language (xelatex-friendly) ----------
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguages{english}
+
+\usepackage{fontspec}
+
+% Основные шрифты (кроссплатформенные)
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+
+% Для polyglossia кириллица
+\newfontfamily\cyrillicfont{DejaVu Serif}
+\newfontfamily\cyrillicfontsf{DejaVu Sans}
+\newfontfamily\cyrillicfonttt{DejaVu Sans Mono}
+
+\setmainlanguage{russian}
+% ---------- Common packages ----------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{multicol}
+%\usepackage{csquotes}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.misc}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{listings}
+
+\usepackage[margin=0.5cm]{geometry}  
+
+% Стиль для ярких листингов
+\lstset{
+    language=Python,
+    backgroundcolor=\color{yellow!15},
+    frame=single,
+    framerule=1.5pt,
+    rulecolor=\color{orange!70!black},
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{green!60!black}\itshape,
+    stringstyle=\color{red!70!black},
+    showstringspaces=false,
+    tabsize=4,
+    breaklines=true,
+    postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=8pt
+}
+
+\begin{document}
+\section{Введение в математическую статистику}
+
+\subsection{Понятие «математическая статистика»}
+
+\begin{itemize}
+    \item статистическая совокупность
+    \item генеральная совокупность
+    \item выборка
+    \item репрезентативность выборки
+    \item (двойной) слепой метод
+    \item оценка доли элементов генеральной совокупности, соответствующих условию
+    \item измерение физической величины
+    \item оценка параметров математической модели
+    \begin{itemize}
+        \item доверительные интервалы
+    \end{itemize}
+    \item проверка гипотез (примеры: о типе распределения, о параметрах, о связи переменных,
+    об однородности выборок, о независимости распределений, о случайности) 
+    \begin{itemize}
+        \item основная гипотеза
+        \item альтернативная гипотеза
+        \item (статистичекий критерий)
+        \item ошибка I рода (ложно-положительная)
+        \item ошибка II рода (ложно-отрицательная)
+    \end{itemize}
+    \item влияние объема выборки
+\end{itemize}
+
+\subsection{Количественный и качественный анализ}
+
+
+\subsection{Генерация «выборок»}
+
+\begin{itemize}
+    \item мотивировка
+\end{itemize}
+
+\begin{lstlisting}
+import numpy as np
+import pandas as pd
+data = pd.Series(np.random.uniform(0, 1, size=1000))
+data
+\end{lstlisting}
+
+Типичные распределения:
+
+\begin{tabular}{|l|p{5cm}|l|}
+\hline
+\textbf{Распределение} & \textbf{Параметры} & \textbf{Генерация в Python} \\
+\hline
+Равномерное непрерывное & $a, b$ (границы) & \verb|np.random.uniform(a, b, size)| \\
+\hline
+Нормальное (Гаусса) & $\mu$ (мат. ожидание), $\sigma$ (СКО) & \verb|np.random.normal(mu, sigma, size)| \\
+\hline
+Экспоненциальное & $\lambda$ (интенсивность) & \verb|np.random.exponential(1/lambda, size)| \\
+\hline
+Биномиальное & $n$ (число испытаний), $p$ (вероятность успеха) & \verb|np.random.binomial(n, p, size)| \\
+\hline
+Пуассона & $\lambda$ (среднее число событий) & \verb|np.random.poisson(lambda, size)| \\
+\hline
+Бернулли & $p$ (вероятность успеха) & \verb|np.random.binomial(1, p, size)| \\
+\hline
+Геометрическое & $p$ (вероятность успеха) & \verb|np.random.geometric(p, size)| \\
+\hline
+Гамма & $\alpha$ (форма), $\beta$ (масштаб) & \verb|np.random.gamma(alpha, beta, size)| \\
+\hline
+\end{tabular}
+
+\subsection{Характеристики случайной выборки}
+
+\subsubsection{Вариационный ряд}
+
+
+\begin{lstlisting}
+sorted_data = data.sort_values()
+sorted_data
+\end{lstlisting}
+
+\subsubsection{Гистограмма, полигон частот}
+
+
+\begin{lstlisting}
+import matplotlib.pyplot as plt
+data.hist(bins=20, edgecolor='black')
+plt.show()
+\end{lstlisting}
+
+\begin{lstlisting}
+counts, bin_edges = np.histogram(data, bins=20)
+bin_centers = (bin_edges[:-1] + bin_edges[1:]) / 2
+plt.plot(bin_centers, counts, 'o-', color='blue')
+plt.title('Полигон частот')
+plt.grid(True, alpha=0.3)
+plt.show()
+\end{lstlisting}
+
+\subsubsection{Выборочное среднее}
+
+\begin{lstlisting}
+data.mean()
+\end{lstlisting}
+
+\subsubsection{Выборочная дисперсия}
+
+\begin{lstlisting}
+data.var(ddof=0)
+\end{lstlisting}
+
+\subsection{Выборочная дисперсия (несмещенная)}
+
+\begin{lstlisting}
+data.var()
+\end{lstlisting}
+
+\subsection{Стандартное отклонение}
+
+\begin{lstlisting}
+data.std()
+\end{lstlisting}
+
+\subsection{Выборочные квантили}
+
+\begin{lstlisting}
+data.quantile(0.25) 
+data.median()
+data.quantile(0.75)
+\end{lstlisting}
+
+\subsection{Размах}
+
+\begin{lstlisting}
+data.max() - data.min()
+data.ptp()
+\end{lstlisting}
+
+\subsection{Мода}
+
+\begin{lstlisting}
+data.mode()     
+data.mode().iloc[0]
+\end{lstlisting}
+
+
+\end{document}

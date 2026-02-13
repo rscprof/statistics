@@ -1,0 +1,134 @@
+% !TEX program = xelatex
+\documentclass{article}
+% ---------- Encoding & language (xelatex-friendly) ----------
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguages{english}
+
+\usepackage{fontspec}
+
+% Основные шрифты (кроссплатформенные)
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+
+% Для polyglossia кириллица
+\newfontfamily\cyrillicfont{DejaVu Serif}
+\newfontfamily\cyrillicfontsf{DejaVu Sans}
+\newfontfamily\cyrillicfonttt{DejaVu Sans Mono}
+
+\setmainlanguage{russian}
+% ---------- Common packages ----------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{multicol}
+%\usepackage{csquotes}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.misc}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{listings}
+
+\usepackage[margin=0.5cm]{geometry}  
+
+% Стиль для ярких листингов
+\lstset{
+    keepspaces=true,      % Сохраняет все пробелы "как есть"
+    columns=fullflexible,  % Корректно обрабатывает ширину символов кириллицы
+    language=Python,
+    backgroundcolor=\color{yellow!15},
+    frame=single,
+    framerule=1.5pt,
+    rulecolor=\color{orange!70!black},
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{green!60!black}\itshape,
+    stringstyle=\color{red!70!black},
+    showstringspaces=false,
+    tabsize=4,
+    breaklines=true,
+    postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=8pt
+}
+
+\begin{document}
+\section{Метод Монте-Карло}
+Метод Монте-Карло предназначен для того, чтобы оценивать значения таких величин, которые сложно или невозможно вычислить теоретически или с помощью классических численных методов.
+
+Классическим примером такого вычисления является вычисление площади фигуры методом Монте-Карло. Искомую фигуру помещают в прямоугольник (площадь которого известна), а затем случайным образом в прямоугольник бросают точки (генерируются пары псевдослучайных равномерно распределённых чисел). Считают долю этих точек, попадающих в данную фигуру. Далее результат умножают на площадь прямоугольника и получают приближённое значение площади фигуры. Точность зависит от количества бросаемых точек.
+
+Вам предлагается осуществить вычисление методом Монте-Карло площади фигуры, изображённой в вашем варианте. Конкретные размеры фигуры и её частей вы можете выбрать сами, но вид фигуры должен совпадать с изображённой на рисунке.
+
+Осуществите вычисление площади фигуры методом Монте-Карло, используя 
+$100$, 
+$1000$
+и 
+$10000$
+ точек, а также посчитайте на листочке площадь этой фигуры теоретически. В качестве отчёта предоставьте текст программы, результаты вычислений, ваш теоретический расчёт и его результат.
+
+Пример такого вычисления для круга:
+
+\lstset{language=Python}
+\begin{lstlisting}
+import random
+
+inside = 0  
+
+num_points = 1000
+    
+for _ in range(num_points):
+        x = random.uniform(-1, 1)
+        y = random.uniform(-1, 1)
+        
+        # Проверяем, попала ли точка внутрь круга (x² + y² ≤ 1)
+        if x * x + y * y <= 1:
+            inside += 1
+    
+# 4 - площадь квадрата           
+circle_area = 4 * inside / num_points
+
+print(f"Оценка площади круга: {circle_area:.6f}")
+
+\end{lstlisting}
+
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (1,1) -- (3,1) -- (3,2) arc (0:180:1) -- (1,2) -- cycle;\end{tikzpicture}\\Вариант 1\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20, even odd rule] (2,2) circle (1) (2,2.5) circle (0.3);\end{tikzpicture}\\Вариант 2\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (1.5,2) circle (1) (2.5,2) circle (1);\end{tikzpicture}\\Вариант 3\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20, even odd rule] (2,2) circle (1) (1.5,1.5) rectangle (2.5,2.5);\end{tikzpicture}\\Вариант 4\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (1,1) -- (2,1) arc (-90:90:0.5) -- (2,3) -- (1,3) -- cycle;\end{tikzpicture}\\Вариант 5\end{minipage}\\
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (2.5,2) -- (2.25,2.433) -- (1.75,2.433) -- (1.5,2) -- (1.75,1.567) -- (2.25,1.567) -- cycle;\end{tikzpicture}\\Вариант 6\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (1.8,2) circle (1.2);\begin{scope}\clip (1.8,2) circle (1.2);\fill[white] (2.5,2) circle (1);\end{scope}\end{tikzpicture}\\Вариант 7\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (1,1.5) rectangle (3,2.5);\fill[blue!20] (3,2.5) -- ++(0:1) arc (0:90:1) -- cycle;\end{tikzpicture}\\Вариант 8\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (2,2) ++(-45:0.5) arc (-45:225:0.5) -- (2,2) ++(225:1) arc (225:-45:1) -- cycle;\end{tikzpicture}\\Вариант 9\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (1.75,0.5) rectangle (2.25,3.5);\fill[blue!20] (0.5,1.75) rectangle (3.5,2.25);\end{tikzpicture}\\Вариант 10\end{minipage}\\
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (1.5,1.5) rectangle (2.5,2.5);\fill[blue!20] (1.5,2.5) -- (2.5,2.5) -- (2,3.366) -- cycle;\end{tikzpicture}\\Вариант 11\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20, even odd rule] (2,2) circle (1) (2,3) -- (3,2) -- (2,1) -- (1,2) -- cycle;\end{tikzpicture}\\Вариант 12\end{minipage}%
+%\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\begin{scope}\clip (1.5,1.5) rectangle (2.5,2.5);\fill[blue!20] (2,2) circle (1);\end{scope}\end{tikzpicture}\\Вариант 13\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (1,1) -- (3,1) -- (3,2) -- (2.5,2) arc (0:180:0.5) -- (1.5,2) -- (1,2) -- cycle;\end{tikzpicture}\\Вариант 13\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (2,2.5) circle (0.5) (1.134,1.75) circle (0.5) (2.866,1.75) circle (0.5);\end{tikzpicture}\\Вариант 14\end{minipage}\\
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (1,1.5) rectangle (3,2.5) (1,2) circle (0.5) (3,2) circle (0.5);\end{tikzpicture}\\Вариант 15\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (2,2) circle (1);\begin{scope}\clip (2,2) circle (1);\fill[white] (3,2) -- (2.9,2.1) -- (2.9,1.9) -- cycle;\end{scope}\end{tikzpicture}\\Вариант 16\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (1,1) rectangle (3,3);\fill[blue!20] (3,1.5) -- (3,2.5) arc (90:-90:0.5) -- cycle;\end{tikzpicture}\\Вариант 17\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (2,2) ellipse (1.5 and 1);\end{tikzpicture}\\Вариант 18\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (2,3) -- (2.9511,2.3090) -- (2.5878,1.1910) -- (1.4122,1.1910) -- (1.0489,2.3090) -- cycle;\end{tikzpicture}\\Вариант 19\end{minipage}\\
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (1.134,2.5) -- (2.866,2.5) arc (150:30:1) -- cycle;\end{tikzpicture}\\Вариант 20\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (2,3) -- (2.24,2.32) -- (2.95,2.31) -- (2.38,1.88) -- (2.59,1.19) -- (2,1.6) -- (1.41,1.19) -- (1.62,1.88) -- (1.05,2.31) -- (1.76,2.32) -- cycle;\end{tikzpicture}\\Вариант 21\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (1.5,1.5) rectangle (2.5,2.5);\fill[blue!20] (2.5,2) circle (0.5);\fill[blue!20] (1.5,2) circle (0.5);\fill[blue!20] (2,2.5) circle (0.5);\fill[blue!20] (2,1.5) circle (0.5);\end{tikzpicture}\\Вариант 22\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (2,2) ellipse (1.5 and 1);\begin{scope}\clip (2,2) ellipse (1.5 and 1);\fill[white] (3.5,2) -- (3.4,2.1) -- (3.4,1.9) -- cycle;\end{scope}\end{tikzpicture}\\Вариант 23\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (1,1) rectangle (3,3);\begin{scope}\clip (1,1) rectangle (3,3);\fill[white] (1,1) ++(0:1) arc (0:90:1) -- (1,1) -- cycle;\end{scope}\end{tikzpicture}\\Вариант 24\end{minipage}\\
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\begin{scope}\clip (1,1) rectangle (3,3);\fill[blue!20] (2,3) -- (3,2) -- (2,1) -- (1,2) -- cycle;\end{scope}\end{tikzpicture}\\Вариант 25\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (1.5,2) circle (1);\fill[blue!20] (2,1.5) rectangle (3,2.5);\end{tikzpicture}\\Вариант 26\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (2.9239,2.3827) -- (2.3827,2.9239) -- (1.6173,2.9239) -- (1.0761,2.3827) -- (1.0761,1.6173) -- (1.6173,1.0761) -- (2.3827,1.0761) -- (2.9239,1.6173) -- cycle;\end{tikzpicture}\\Вариант 27\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (1.5,1) arc (180:0:0.5) -- (2,3) -- cycle;\end{tikzpicture}\\Вариант 28\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (1,1) rectangle (3,3);\begin{scope}\clip (1,1) rectangle (3,3);\fill[white] (1,1) ++(0:0.5) arc (0:90:0.5) -- (1,1) -- cycle;\fill[white] (3,1) ++(90:0.5) arc (90:180:0.5) -- (3,1) -- cycle;\fill[white] (3,3) ++(180:0.5) arc (180:270:0.5) -- (3,3) -- cycle;\fill[white] (1,3) ++(270:0.5) arc (270:360:0.5) -- (1,3) -- cycle;\end{scope}\end{tikzpicture}\\Вариант 29\end{minipage}\\
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (2,2) ++(-90:0.5) arc (-90:90:0.5) -- (2,2) ++(90:1) arc (90:-90:1) -- cycle;\end{tikzpicture}\\Вариант 30\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (0.5,1.5) rectangle (3.5,2.5);\fill[blue!20] (1.5,2.5) -- (2.5,2.5) arc (0:180:0.5) -- cycle;\end{tikzpicture}\\Вариант 31\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (2,2) circle (1);\begin{scope}\clip (2,2) circle (1);\fill[white] (2,3) -- (1.134,1.5) -- (2.866,1.5) -- cycle;\end{scope}\end{tikzpicture}\\Вариант 32\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20, even odd rule] (1,1) rectangle (3,3) (2.5,2.5) circle (0.4);\end{tikzpicture}\\Вариант 34\end{minipage}%
+\begin{minipage}{0.2\textwidth}\centering\begin{tikzpicture}[scale=0.4]\fill[blue!20] (2,2) circle (1);\fill[blue!20] (3,1.5) rectangle (4,2.5);\end{tikzpicture}\\Вариант 35\end{minipage}
+
+\end{document}
